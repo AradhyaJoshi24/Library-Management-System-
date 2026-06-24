@@ -1,0 +1,22 @@
+<section class="hero">
+  <h1>Welcome to the Smart Library</h1>
+  <p>Borrow books, join community clubs, and see analytics for your library ecosystem.</p>
+</section>
+<section class="card-grid">
+  <article class="card">
+    <h3>Featured Clubs</h3>
+    <ul>
+      #foreach($club in $clubs)
+      <li><strong>$club.getName()</strong> — $club.getGenre()</li>
+      #end
+    </ul>
+  </article>
+  <article class="card">
+    <h3>Recommended Reads</h3>
+    <ul>
+      #foreach($book in $recommendations)
+      <li><strong>$book.getTitle()</strong> by $book.getAuthor()</li>
+      #end
+    </ul>
+  </article>
+</section>

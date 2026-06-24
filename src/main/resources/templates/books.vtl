@@ -1,0 +1,21 @@
+<h2>Book Inventory</h2>
+<section class="card-grid">
+  #foreach($book in $books)
+  <article class="card">
+    <h4>$book.getTitle()</h4>
+    <p><strong>Author:</strong> $book.getAuthor()</p>
+    <p><strong>Genre:</strong> $book.getGenre()</p>
+    <p><strong>Shelf:</strong> $book.getShelfLocation()</p>
+    <p><strong>Condition:</strong> $book.getConditionNotes()</p>
+    <p>$book.getDescription()</p>
+    #if($book.isAvailable())
+    <form action="/borrow" method="post">
+      <input type="hidden" name="bookId" value="$book.getId()" />
+      <button type="submit">Borrow</button>
+    </form>
+    #else
+    <button disabled>Unavailable</button>
+    #end
+  </article>
+  #end
+</section>

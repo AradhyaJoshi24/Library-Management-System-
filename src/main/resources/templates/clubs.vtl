@@ -1,0 +1,11 @@
+<h2>Library Clubs</h2>
+<section class="card-grid">
+  #foreach($club in $clubs)
+  <article class="card">
+    <h4>$club.getName()</h4>
+    <p><strong>Genre:</strong> $club.getGenre()</p>
+    <p>$club.getDescription()</p>
+    <p><strong>Members:</strong> $club.getMembers()</p>
+  </article>
+  #end
+</section>

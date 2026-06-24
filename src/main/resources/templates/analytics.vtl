@@ -1,0 +1,25 @@
+<h2>Library Analytics</h2>
+<ul>
+  <li><strong>Total Users:</strong> $analytics.get("totalUsers")</li>
+  <li><strong>Total Books:</strong> $analytics.get("totalBooks")</li>
+  <li><strong>Active Loans:</strong> $analytics.get("activeLoans")</li>
+  <li><strong>Overdue Loans:</strong> $analytics.get("overdueLoans")</li>
+</ul>
+<section class="card-grid">
+  <article class="card">
+    <h3>Top Genres</h3>
+    <ul>
+      #foreach($genre in $analytics.get("topGenres").keySet())
+      <li>$genre — $analytics.get("topGenres").get($genre)</li>
+      #end
+    </ul>
+  </article>
+  <article class="card">
+    <h3>Clubs</h3>
+    <ul>
+      #foreach($club in $analytics.get("clubStats"))
+      <li>$club.getName() — $club.getMembers() members</li>
+      #end
+    </ul>
+  </article>
+</section>
